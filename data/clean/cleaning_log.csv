@@ -1,0 +1,13 @@
+dataset,step,what_I_found,what_I_did,rows_before,rows_after
+life expectancy,header row,5 title and note rows above the real column names,read the sheet with header=5,-,398560
+life expectancy,column names,spaces and capitals; Sex code and Age code repeat other columns,"dropped two columns, renamed the rest",398560,398560
+life expectancy,area types,"7 area types mixed, plus 21 English counties (E10) labelled Local Areas",kept only codes E06/E07/E08/E09/W06/S12/N09,398560,315920
+life expectancy,ages,20 age groups; brief needs birth and age 60,kept '<1' (age 0) and '60 to 64' (age 60),315920,31592
+life expectancy,periods,period is text like '2001 to 2003',added start_year and mid_year,31592,31592
+life expectancy,codes,Barnsley and Sheffield have different codes in the two datasets,recoded 176 rows to the GDHI codes,31592,31592
+life expectancy,checks,"no missing values, no repeated keys, all inside confidence interval",nothing to fix,31592,31592
+GDHI,read,12 regional files with title rows above the header,function finds the header row; stacked 12 files,12 files,361
+GDHI,reshape,one column per year (wide),melted to one row per area per year,361,9386
+GDHI,income bands,no income bands in the raw data,ranked within each year and cut into 5 quintiles,9386,9386
+merge,unmatched areas,"City of London and Isles of Scilly have no life expectancy (small numbers, ONS note)","left them out of life expectancy, kept in GDHI",361,359
+merge,left merge,"2022 to 2024 has no GDHI (mid year 2023, GDHI ends 2022)","left merge keeps those 1,436 rows with empty income",31592,31592
