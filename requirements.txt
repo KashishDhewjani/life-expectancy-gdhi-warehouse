@@ -1,0 +1,8 @@
+pandas
+openpyxl
+pymongo
+dnspython
+certifi
+ipykernel
+matplotlib
+scikit-learn
