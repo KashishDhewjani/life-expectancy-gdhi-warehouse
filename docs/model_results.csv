@@ -1,0 +1,5 @@
+model,RMSE,MAE,R2
+Baseline (training mean),2.623,2.176,-0.005
+Linear Regression,1.262,1.003,0.767
+Random Forest,0.978,0.766,0.86
+Random Forest (tuned),0.939,0.734,0.871
